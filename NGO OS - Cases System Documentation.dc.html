@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    @page { size: letter; margin: 0; }
+    @media print {
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { margin: 0; padding: 0; }
+      .doc { max-width: none !important; margin: 0 !important; padding: 0 0.75in !important; box-shadow: none !important; }
+      .hdr-space, .ftr-space { display: table-cell; height: 0.65in; }
+      h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+      figure, pre, blockquote, img, svg, tr, .avoid-break { break-inside: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      .screen-only { display: none !important; }
+    }
+  </style>
+</helmet>
+<main class="doc" style="box-sizing:border-box; max-width:8.5in; margin:0 auto; background:#fff; padding:48px clamp(24px,5vw,0.75in) 96px; font-family:'Inter',system-ui,sans-serif; color:#1e293b; line-height:1.65; font-size:14.5px;">
+  <table class="doc-frame" style="width:100%; border-collapse:collapse;" role="presentation">
+    <thead><tr><td class="hdr-space" style="display:none;"></td></tr></thead>
+    <tbody><tr><td style="padding:0;">
+
+      <!-- ═══ COVER ═══ -->
+      <div style="margin-bottom:48px; padding:36px 0; border-bottom:3px solid #DC2626;">
+        <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:#DC2626; margin-bottom:8px;">Govindani NGO OS · Complete Cases System Reference</div>
+        <h1 style="margin:0; font-size:32px; font-weight:800; color:#0D1B2E; letter-spacing:-0.02em; line-height:1.15; text-wrap:balance;">Cases, Products, Public Cards & Success Stories — 100% Documentation</h1>
+        <p style="margin:10px 0 0; font-size:15px; color:#64748b; line-height:1.5;">Every data structure, wizard step, template, card variant, product link, readiness check, appeal letter, success story engine, and ECC lifecycle tab — documented completely.</p>
+        <div style="display:flex; gap:20px; margin-top:18px; font-size:12px; color:#94a3b8;">
+          <span>Version 1.0</span>
+          <span>June 2026</span>
+          <span>Companion to the main Developer Documentation</span>
+        </div>
+      </div>
+
+      <!-- ═══ TOC ═══ -->
+      <div style="margin-bottom:40px; padding:24px; background:#fef2f2; border:1px solid #fecaca; border-radius:12px;">
+        <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#991b1b; margin-bottom:12px;">Table of Contents</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; font-size:13px; color:#334155;">
+          <div>§1 — CASES Data Structure</div>
+          <div>§8 — Public Card Preview (Full Page)</div>
+          <div>§2 — Case List View & Tabs</div>
+          <div>§9 — Card Readiness Score</div>
+          <div>§3 — Case Detail Drawer</div>
+          <div>§10 — Appeal Letter Generator</div>
+          <div>§4 — Case Wizard (Create Case)</div>
+          <div>§11 — Products System</div>
+          <div>§5 — Case Templates & Themes</div>
+          <div>§12 — Product ↔ Case/Campaign Linking</div>
+          <div>§6 — Case Wizard Step 3 (Details)</div>
+          <div>§13 — Success Stories & ECC Lifecycle</div>
+          <div>§7 — Public Case Cards (3 variants)</div>
+          <div>§14 — All State Variables & Methods</div>
+        </div>
+      </div>
+
+
+      <!-- ═══ §1 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§1 — CASES Data Structure</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">1.1 CASES Array — 8 Records, 10 Fields</h3>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <thead><tr style="background:#fef2f2;"><th style="padding:8px 12px; text-align:left; font-weight:700; color:#991b1b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #fecaca;">Index</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#991b1b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #fecaca;">Field</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#991b1b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #fecaca;">Type</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#991b1b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #fecaca;">Example</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[0]</td><td style="padding:6px 12px;">Case ID</td><td style="padding:6px 12px; font-size:11px;">string</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">'CASE-2026-0042'</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[1]</td><td style="padding:6px 12px;">Title</td><td style="padding:6px 12px; font-size:11px;">string</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">'Heart surgery for baby Aarav'</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[2]</td><td style="padding:6px 12px;">Category</td><td style="padding:6px 12px; font-size:11px;">enum</td><td style="padding:6px 12px; font-size:11px;">Medical | Education | Disaster Relief | Animal Welfare | Temple Project | Livelihood | Emergency Relief | Community Development</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[3]</td><td style="padding:6px 12px;">Beneficiary Name</td><td style="padding:6px 12px; font-size:11px;">string</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">'Aarav Kumar'</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[4]</td><td style="padding:6px 12px;">Urgency</td><td style="padding:6px 12px; font-size:11px;">enum</td><td style="padding:6px 12px; font-size:11px;">Critical | High | Medium | Low</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[5]</td><td style="padding:6px 12px;">Goal Amount (₹)</td><td style="padding:6px 12px; font-size:11px;">number</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">450000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[6]</td><td style="padding:6px 12px;">Raised Amount (₹)</td><td style="padding:6px 12px; font-size:11px;">number</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">392000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[7]</td><td style="padding:6px 12px;">Status</td><td style="padding:6px 12px; font-size:11px;">enum</td><td style="padding:6px 12px; font-size:11px;">Fundraising Active | Success Completed | Failed / Closed | Review | Draft | Approved</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[8]</td><td style="padding:6px 12px;">Verification</td><td style="padding:6px 12px; font-size:11px;">enum</td><td style="padding:6px 12px; font-size:11px;">Verified | Pending Verification | Needs Review</td></tr>
+            <tr><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">c[9]</td><td style="padding:6px 12px;">Donor Count</td><td style="padding:6px 12px; font-size:11px;">number</td><td style="padding:6px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">128</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">1.2 All 8 Seeded Cases</h3>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">ID</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Title</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Cat</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Urgency</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Goal</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Raised</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Status</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Donors</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0042</td><td style="padding:5px 10px;">Heart surgery for baby Aarav</td><td style="padding:5px 10px;">Medical</td><td style="padding:5px 10px;">Critical</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹4,50,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹3,92,000</td><td style="padding:5px 10px;">Fundraising Active</td><td style="padding:5px 10px; text-align:right;">128</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0041</td><td style="padding:5px 10px;">College fees — first-gen graduate</td><td style="padding:5px 10px;">Education</td><td style="padding:5px 10px;">High</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹1,20,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹1,20,000</td><td style="padding:5px 10px;">Success Completed</td><td style="padding:5px 10px; text-align:right;">86</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0040</td><td style="padding:5px 10px;">Flood relief — 40 families</td><td style="padding:5px 10px;">Disaster Relief</td><td style="padding:5px 10px;">Critical</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹8,00,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹5,40,000</td><td style="padding:5px 10px;">Fundraising Active</td><td style="padding:5px 10px; text-align:right;">412</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0039</td><td style="padding:5px 10px;">Cattle shelter rebuild</td><td style="padding:5px 10px;">Animal Welfare</td><td style="padding:5px 10px;">Medium</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹3,00,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹3,00,000</td><td style="padding:5px 10px;">Success Completed</td><td style="padding:5px 10px; text-align:right;">240</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0038</td><td style="padding:5px 10px;">Cancer treatment support</td><td style="padding:5px 10px;">Medical</td><td style="padding:5px 10px;">Critical</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹6,00,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹1,80,000</td><td style="padding:5px 10px;">Failed / Closed</td><td style="padding:5px 10px; text-align:right;">64</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0037</td><td style="padding:5px 10px;">Temple roof restoration</td><td style="padding:5px 10px;">Temple Project</td><td style="padding:5px 10px;">Low</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹2,50,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹95,000</td><td style="padding:5px 10px;">Review</td><td style="padding:5px 10px; text-align:right;">31</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0036</td><td style="padding:5px 10px;">Sewing machines — women SHG</td><td style="padding:5px 10px;">Livelihood</td><td style="padding:5px 10px;">Medium</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹1,50,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹1,50,000</td><td style="padding:5px 10px;">Success Completed</td><td style="padding:5px 10px; text-align:right;">112</td></tr>
+            <tr><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">0035</td><td style="padding:5px 10px;">Emergency dialysis fund</td><td style="padding:5px 10px;">Emergency Relief</td><td style="padding:5px 10px;">High</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹90,000</td><td style="padding:5px 10px; text-align:right; font-family:'JetBrains Mono',monospace;">₹72,000</td><td style="padding:5px 10px;">Fundraising Active</td><td style="padding:5px 10px; text-align:right;">48</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">1.3 Status Tone Mapping</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.8; margin:8px 0;">
+        <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Success Completed</code> → PAID (green) · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Fundraising Active</code> → PENDING (amber) · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Failed / Closed</code> → FAILED (red) · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Review / Draft</code> → REFUNDED (purple) · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Approved</code> → PAID (green)
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">1.4 Category Type Tint Colors</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.8; margin:8px 0;">
+        <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Medical</code> → red-700 on red-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Education</code> → blue-700 on blue-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Disaster Relief</code> → orange-700 on orange-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Animal Welfare</code> → green-700 on green-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Temple Project</code> → purple-700 on purple-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Livelihood</code> → amber-700 on amber-50 · <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Emergency Relief</code> → red-700 on red-50
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">1.5 Case Active/Visible State Maps</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.7; margin:8px 0;">
+        <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">state.caseActive</code> — object map of case ID → boolean. Controls whether a case counts against the plan limit.<br>
+        <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">state.caseVisible</code> — object map of case ID → boolean. Controls public website visibility.<br>
+        <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">state.caseOrder</code> — ordered array of case IDs for display sorting (drag-to-reorder support).<br>
+        <strong>Starter plan limit:</strong> max 5 active cases. Enforced by <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">activeCaseCount()</code> — counts <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">Object.values(caseActive).filter(Boolean).length</code>. Growth/Pro/Enterprise = unlimited.
+      </div>
+
+
+      <!-- ═══ §2 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§2 — Case List View & Tabs</h2>
+
+      <p>Controlled by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">state.caseListTab</code>: all | active | completed | failed | review | underperforming (from analytics redirect).</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">2.1 Three View Modes</h3>
+      <ul style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.8;">
+        <li><strong>Admin Grid</strong> (default) — table with ID, title, category, beneficiary, urgency, goal, raised, progress bar, status, verification, donors, actions (edit/toggle active/toggle visible/reorder)</li>
+        <li><strong>Public Cards</strong> — visual card layout showing what donors see on the website</li>
+        <li><strong>List View</strong> — compact single-line rows</li>
+      </ul>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">2.2 Case Row Actions</h3>
+      <ul style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.7;">
+        <li><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">toggleCaseActive(id)</code> — toggle active/inactive. Checks plan limit before activating.</li>
+        <li><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">toggleCaseVisible(id)</code> — toggle public website visibility</li>
+        <li><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">moveCase(id, dir)</code> — reorder (+1 or -1 in caseOrder array)</li>
+        <li><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">openCaseDetail(c)</code> — opens case detail drawer</li>
+        <li><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">openCaseEdit(c)</code> — opens inline edit modal</li>
+      </ul>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">2.3 Case Sub-tabs (within Cases page)</h3>
+      <p>When Cases page is shown, additional sub-tabs appear: <strong>All Cases</strong> | <strong>Analytics</strong> (performance charts, category & source breakdown, goal tracking) | <strong>Case Updates</strong> (recent updates timeline across all cases).</p>
+
+
+      <!-- ═══ §3 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§3 — Case Detail Drawer</h2>
+
+      <p>Slide-over panel opened by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">openCaseDetail(c)</code>. Sets <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">state.detail = { kind: 'case', c }</code>. Contains:</p>
+      <ul style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.8;">
+        <li><strong>Hero section</strong> — category-gradient background, title, beneficiary, urgency badge, funded progress bar, stats (goal, raised, % complete)</li>
+        <li><strong>Tabs:</strong> Story | Updates | Documents | Impact</li>
+        <li><strong>Story tab</strong> — case overview paragraph, estimated expenses grid, appeal letter</li>
+        <li><strong>Updates tab</strong> — timeline of updates with dates, titles, descriptions (case verification, support started, milestones)</li>
+        <li><strong>Documents tab</strong> — chips for Estimate, Report, ID Proof, 80G Receipt, 10BE Eligible</li>
+        <li><strong>Donation presets</strong> — ₹501, ₹1,100, ₹5,100 quick-donate buttons</li>
+        <li><strong>Trust strip</strong> — "Donation goes to NGO account", "Receipt by NGO", "Case updates shared", "Proof available"</li>
+        <li><strong>Share success</strong> — <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">shareSuccessToDonors()</code> sends success message to all donors (email + WhatsApp)</li>
+      </ul>
+      <p><strong>Leave guard:</strong> <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">guardLeave(route)</code> — when navigating away from an open case detail, shows a confirmation modal (<code style="font-family:'JetBrains Mono',monospace; font-size:11px;">confirmLeave()</code> / <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">cancelLeave()</code>).</p>
+
+
+      <!-- ═══ §4 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§4 — Case Wizard (Create Case)</h2>
+
+      <p>Opened by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">openCaseWiz()</code>. 3-step modal wizard:</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">4.1 Step 1 — Choose Category</h3>
+      <p>8 category cards in a 2×4 grid. Each card has icon, color swatch, category name. On click → <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">selectCaseCat(type)</code> → advances to step 2.</p>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:8px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Category</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Icon</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Color</th><th style="padding:8px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Tint</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Medical</td><td style="padding:6px 12px;">handHeart</td><td style="padding:6px 12px;">#DC2626</td><td style="padding:6px 12px;">red-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Education</td><td style="padding:6px 12px;">graduation</td><td style="padding:6px 12px;">#2563EB</td><td style="padding:6px 12px;">blue-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Emergency Relief</td><td style="padding:6px 12px;">alertTriangle</td><td style="padding:6px 12px;">#DC2626</td><td style="padding:6px 12px;">red-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Animal Welfare</td><td style="padding:6px 12px;">handHeart</td><td style="padding:6px 12px;">#059669</td><td style="padding:6px 12px;">green-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Temple Project</td><td style="padding:6px 12px;">building</td><td style="padding:6px 12px;">#B45309</td><td style="padding:6px 12px;">amber-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Community</td><td style="padding:6px 12px;">users</td><td style="padding:6px 12px;">#7C3AED</td><td style="padding:6px 12px;">purple-50</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 12px;">Disaster Relief</td><td style="padding:6px 12px;">alertTriangle</td><td style="padding:6px 12px;">#D97706</td><td style="padding:6px 12px;">amber-50</td></tr>
+            <tr><td style="padding:6px 12px;">Livelihood</td><td style="padding:6px 12px;">briefcase</td><td style="padding:6px 12px;">#0891B2</td><td style="padding:6px 12px;">blue-50</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">4.2 Step 2 — Pick Template</h3>
+      <p>5 template cards in a 3-column grid. Each shows a miniature layout preview + "Full Preview" button + "Use this template" button.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">4.3 Step 3 — Details & Form</h3>
+      <p>See §6 below for the full details form with 8 section sidebar.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">4.4 Wizard Methods</h3>
+      <div style="background:#0D1B2E; color:#e2e8f0; padding:16px 20px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7; margin:8px 0;">
+        <div>openCaseWiz()      <span style="color:#94a3b8;">→ step=1, caseCat=null, caseTemplate=null</span></div>
+        <div>closeCaseWiz()     <span style="color:#94a3b8;">→ caseWizOpen=false</span></div>
+        <div>caseWizBack()      <span style="color:#94a3b8;">→ step = max(1, step-1)</span></div>
+        <div>selectCaseCat(t)   <span style="color:#94a3b8;">→ caseCat=t, step=2</span></div>
+        <div>selectCaseTemplate(t) <span style="color:#94a3b8;">→ caseTemplate=t, step=3</span></div>
+        <div>saveCaseDraft()    <span style="color:#94a3b8;">→ close wizard, toast "saved as draft"</span></div>
+        <div>finishCaseWiz()    <span style="color:#94a3b8;">→ close wizard, open Public Card Preview</span></div>
+      </div>
+
+
+      <!-- ═══ §5 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§5 — Case Templates & Themes</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">5.1 CASE_TEMPLATES — 5 Layout Archetypes</h3>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Name</th><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Layout Key</th><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Hero Description</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:7px 14px; font-weight:600;">Split Impact</td><td style="padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;">split</td><td style="padding:7px 14px;">2-column grid: text left (badge, title, lead, stats) + gradient image right with beneficiary overlay</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:7px 14px; font-weight:600;">Video First</td><td style="padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;">video</td><td style="padding:7px 14px;">Full-width: badge + title + lead above a large dark video player area with play button</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:7px 14px; font-weight:600;">Browser Hero</td><td style="padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;">browser</td><td style="padding:7px 14px;">Badge + title + lead above a macOS-style browser chrome with 3-column image gallery</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:7px 14px; font-weight:600;">Child Story</td><td style="padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;">story</td><td style="padding:7px 14px;">Full-bleed gradient hero with badge, white title, lead text on gradient, stats card at bottom</td></tr>
+            <tr><td style="padding:7px 14px; font-weight:600;">Letter Timeline</td><td style="padding:7px 14px; font-family:'JetBrains Mono',monospace; font-size:12px;">letter</td><td style="padding:7px 14px;">Left-bordered quote style: italic lead text + beneficiary attribution + stats row</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All 5 templates share the same content blocks: hero, 3 stats, story overview, expense grid, updates timeline, documents, donate section. Only the visual arrangement differs.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">5.2 CAT_THEME — Color Themes per Category</h3>
+      <p>Each category maps to a 3-color array: <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">[primary, accent, background]</code></p>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:7px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Category</th><th style="padding:7px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Primary</th><th style="padding:7px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Accent</th><th style="padding:7px 12px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Background</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Medical</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#0e7490</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#f97316</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#ecfeff</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Education</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#1d4ed8</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#f59e0b</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#eff6ff</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Emergency Relief</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#b91c1c</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#f97316</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#fef2f2</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Animal Welfare</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#047857</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#84cc16</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#ecfdf5</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Temple Project</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#b45309</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#dc2626</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#fffbeb</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Community</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#7c3aed</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#ec4899</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#faf5ff</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 12px;">Disaster Relief</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#ea580c</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#0e7490</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#fff7ed</td></tr>
+            <tr><td style="padding:5px 12px;">Livelihood</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#0891b2</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#16a34a</td><td style="padding:5px 12px; font-family:'JetBrains Mono',monospace; font-size:11px;">#ecfeff</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Additional campaign themes: Health/Medical, Food/Annadanam, Women Empowerment, Festival, Emergency — same 3-color pattern.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">5.3 Card Gradient per Category</h3>
+      <div style="background:#0D1B2E; color:#e2e8f0; padding:14px 18px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.8; margin:8px 0;">
+        <div>Medical        → linear-gradient(135deg, #E91E63, #FF5722)</div>
+        <div>Education       → linear-gradient(135deg, #1565C0, #42A5F5)</div>
+        <div>Disaster Relief → linear-gradient(135deg, #E65100, #FF9800)</div>
+        <div>Animal Welfare  → linear-gradient(135deg, #2E7D32, #66BB6A)</div>
+        <div>Temple Project  → linear-gradient(135deg, #6A1B9A, #AB47BC)</div>
+        <div>Community Dev   → linear-gradient(135deg, #00838F, #26C6DA)</div>
+        <div>Livelihood      → linear-gradient(135deg, #4E342E, #8D6E63)</div>
+        <div>Emergency       → linear-gradient(135deg, #B71C1C, #EF5350)</div>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">5.4 CASE_PREVIEW_CONTENT — Demo Content per Category</h3>
+      <p>13 category-specific content objects used in template previews and public cards. Each contains: <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">eyebrow</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">title</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">lead</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">caseId</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">beneficiary</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">sub</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">raised</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">goal</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">supporters</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">overview</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">expenses[]</code>.</p>
+      <p>Categories with demo content: Medical, Education, Emergency Relief, Animal Welfare, Temple Project, Community, Disaster Relief, Health/Medical, Food/Annadanam, Women Empowerment, Festival, Emergency, Livelihood.</p>
+
+
+      <!-- ═══ §6 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§6 — Case Wizard Step 3 (Details Form)</h2>
+
+      <p>Step 3 has a <strong>left sidebar with 8 sections</strong> controlled by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">state.caseSec</code>:</p>
+
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Section Key</th><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Label</th><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Icon</th><th style="padding:9px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Fields</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">basics</td><td style="padding:6px 14px;">Basics</td><td style="padding:6px 14px;">user</td><td style="padding:6px 14px; font-size:12px;">Title*, Beneficiary*, Age, City, State, Urgency, Hospital, Expected Completion</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">financial</td><td style="padding:6px 14px;">Financial</td><td style="padding:6px 14px;">rupee</td><td style="padding:6px 14px; font-size:12px;">Donation Form Template selector, Goal Amount*, Currency, Display Boost (fake raised/donors for public display)</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">story</td><td style="padding:6px 14px;">Story</td><td style="padding:6px 14px;">fileText</td><td style="padding:6px 14px; font-size:12px;">Block-based story builder (heading, text, image, video, quote, stats, CTA, divider, gallery)</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">media</td><td style="padding:6px 14px;">Media</td><td style="padding:6px 14px;">grid</td><td style="padding:6px 14px; font-size:12px;">Hero Image, Video URL, Browser Images, Gallery, Documents</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">products</td><td style="padding:6px 14px;">Products</td><td style="padding:6px 14px;">briefcase</td><td style="padding:6px 14px; font-size:12px;">Product picker (category-aware recommended products), goal qty per product, product donation toggle</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">donate</td><td style="padding:6px 14px;">Donation Options</td><td style="padding:6px 14px;">rupee</td><td style="padding:6px 14px; font-size:12px;">Preset amounts, custom amount toggle, minimum amount</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">documents</td><td style="padding:6px 14px;">Documents</td><td style="padding:6px 14px;">fileText</td><td style="padding:6px 14px; font-size:12px;">Upload hospital estimate, doctor report, photos, ID proof</td></tr>
+            <tr><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">updates</td><td style="padding:6px 14px;">Updates</td><td style="padding:6px 14px;">bell</td><td style="padding:6px 14px; font-size:12px;">Post case updates (title, type, date, visibility, description)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">6.1 Financial Section — Display Boost</h3>
+      <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:16px; font-size:13px; line-height:1.7; margin:8px 0;">
+        <strong>Display Boost</strong> allows NGOs to show inflated raised amounts and donor counts on the public page while keeping real amounts for compliance, receipts, and reports. Shows 4 fields side-by-side: Real Raised (locked, auto-calculated) | Display Raised (editable) | Real Donors (locked) | Display Donors (editable). A percentage badge shows the boost ratio. Warning note: "Fake amounts are shown on the public page only. Real amounts are always used for compliance, receipts and reports."
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">6.2 Story Section — Block Builder</h3>
+      <p>9 block types with drag-reorder, add, remove, and content editing:</p>
+      <ul style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.7;">
+        <li><strong>heading</strong> — section title with H1/H2/H3 selector</li>
+        <li><strong>text</strong> — paragraph with B/I/U/Link/bullet/numbered list toolbar</li>
+        <li><strong>image</strong> — upload with caption, positioning (full/centered/float left/right)</li>
+        <li><strong>video</strong> — YouTube/Vimeo embed URL with preview</li>
+        <li><strong>quote</strong> — testimonial with attribution and role</li>
+        <li><strong>stats</strong> — impact number cards (title + value pairs)</li>
+        <li><strong>cta</strong> — donate button / action block</li>
+        <li><strong>divider</strong> — visual separator</li>
+        <li><strong>gallery</strong> — multi-image grid</li>
+      </ul>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">6.3 Custom Form Questions</h3>
+      <p>Each question has: <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">kind</code> (short/long/date/anniversary/number/dropdown/checkbox/radio/file), <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">label</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">required</code>. Methods: <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">addCaseQuestion(kind)</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">setCaseQuestion(i, key, val)</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">removeCaseQuestion(i)</code>.</p>
+
+
+      <!-- ═══ §7 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§7 — Public Case Cards (3 Variants)</h2>
+
+      <p>After <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">finishCaseWiz()</code>, the system generates <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">publicCardData</code> and opens the full-page card preview.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">7.1 Hero Card — renderPublicCardHero(d, h)</h3>
+      <p>2-column split layout: left side has badges (category + headline + ✓ Verified), large title, headline, funding card (goal, conic progress ring, progress bar, preset amounts ₹501/₹1,100/₹5,100), donate/share buttons, trust strip. Right side has case image (upload area or gradient placeholder with upload prompt) and pending support overlay card.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">7.2 Grid Card — renderPublicCardGrid(d, h)</h3>
+      <p>300px wide card: gradient header with beneficiary name, title, goal amount + progress bar; body has beneficiary, truncated story (2-line clamp), raised amount + percentage, "Read More →" link.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">7.3 Share Card — renderPublicCardShare(d, h)</h3>
+      <p>400px wide horizontal card: gradient header with icon + title + headline; body has goal amount + "❤ Donate Now" button.</p>
+
+
+      <!-- ═══ §8 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§8 — Public Card Preview (Full Page)</h2>
+
+      <p>Full-screen overlay (<code style="font-family:'JetBrains Mono',monospace; font-size:12px;">renderPublicCardPreview()</code>) with fixed header, scrollable card area, and fixed footer.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">8.1 publicCardData Object</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:12.5px; line-height:1.8; margin:8px 0; font-family:'JetBrains Mono',monospace;">
+        template, category, products[], goalValue, title, headline, story, beneficiary, raised, status, verify, urgency, donatePresets[], imageUploaded, imageUrl, storyAdded, proofUploaded, trustNote, receiptNote, cardState ('draft' | 'published' | 'needs review'), createdAt
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">8.2 Header Controls</h3>
+      <p>Back button, title, state badge (Draft/Published), variant switcher (Hero Card | Grid Card | Share Preview), close button.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">8.3 Right Sidebar — Admin Controls (10 actions)</h3>
+      <ol style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.7;">
+        <li>Edit Card Text → opens inline editor (title, headline, story, trust text)</li>
+        <li>Upload / Change Image → file picker, reads as dataURL, sets imageUploaded=true</li>
+        <li>Preview Public Page → switches to hero variant</li>
+        <li>Publish Card → sets cardState='published'</li>
+        <li>Save as Draft → sets cardState='draft'</li>
+        <li>Copy Public Link → generates URL, copies to clipboard</li>
+        <li>Download Share Image → generates PNG (simulated)</li>
+        <li>Share on WhatsApp → opens wa.me with pre-filled text + link</li>
+        <li>View Audit Log → shows creation date, state, image status, readiness %</li>
+      </ol>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">8.4 Footer Actions</h3>
+      <p>Close | Generate Appeal Letter (→ opens appeal letter modal with case data) | Publish Card</p>
+
+
+      <!-- ═══ §9 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§9 — Card Readiness Score</h2>
+
+      <p><code style="font-family:'JetBrains Mono',monospace; font-size:12px;">publicCardReadiness(d)</code> — calculates a readiness score from 10 checks:</p>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:13px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:8px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">#</th><th style="padding:8px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Check</th><th style="padding:8px 14px; text-align:left; font-weight:700; color:#64748b; font-size:10px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Condition</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">1</td><td style="padding:6px 14px;">Title added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.title</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">2</td><td style="padding:6px 14px;">Category selected</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.category</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">3</td><td style="padding:6px 14px;">Goal amount added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">d.goalValue > 0</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">4</td><td style="padding:6px 14px;">Hero image uploaded</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.imageUploaded</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">5</td><td style="padding:6px 14px;">Short story added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.storyAdded</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">6</td><td style="padding:6px 14px;">Donation presets added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">(d.donatePresets || []).length > 0</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">7</td><td style="padding:6px 14px;">Trust note added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.trustNote</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">8</td><td style="padding:6px 14px;">Proof/document uploaded</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.proofUploaded</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:6px 14px;">9</td><td style="padding:6px 14px;">Receipt note added</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">!!d.receiptNote</td></tr>
+            <tr><td style="padding:6px 14px;">10</td><td style="padding:6px 14px;">NGO identity available</td><td style="padding:6px 14px; font-family:'JetBrains Mono',monospace; font-size:11px;">true (always)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Score formula:</strong> <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">pct = Math.round((done / 10) * 100)</code></p>
+      <p><strong>Status label:</strong> ≥90% → "Ready to Publish" (green) · ≥60% → "Needs Review" (amber) · &lt;60% → "Missing Required Details" (red)</p>
+
+
+      <!-- ═══ §10 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§10 — Appeal Letter Generator</h2>
+
+      <p><code style="font-family:'JetBrains Mono',monospace; font-size:12px;">renderAppealLetter()</code> — auto-generates a formal appeal letter from case data. Two views:</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">10.1 Letter Preview Mode</h3>
+      <p>Pre-formatted letter with: Date, To (Kind Donor), Subject (appeal for [category] case), NGO name, case details, products/items required (from caseProducts with prices × goal quantities), total goal, 80G eligibility note, transparency promises (receipt, updates, utilisation certificate, feedback), bank details (placeholder), regards + registration info.</p>
+      <p><strong>Action bar:</strong> Copy | Download (.txt) | WhatsApp (opens wa.me) | Email (opens mailto:) | Print (window.print)</p>
+      <p><strong>Toggle:</strong> Edit Letter (switches to textarea mode) | Done Editing</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">10.2 Send to Donors Mode</h3>
+      <p>Select All / Clear All + donor list with checkboxes (shows name, segment, lifetime donation). Send via: Email ✓ / WhatsApp ✓ / SMS. Schedule: Send now / Schedule. Footer: "Send to N Donor(s)" button.</p>
+
+
+      <!-- ═══ §11 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§11 — Products System</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">11.1 PRODUCTS Array — 8 Products</h3>
+      <div class="avoid-break" style="margin:8px 0 16px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
+        <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+          <thead><tr style="background:#f8fafc;"><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">ID</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Name</th><th style="padding:7px 10px; text-align:left; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Cat</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Price</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Cases</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Campaigns</th><th style="padding:7px 10px; text-align:right; font-weight:700; color:#64748b; font-size:9.5px; text-transform:uppercase; border-bottom:1px solid #e2e8f0;">Raised</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-001</td><td style="padding:5px 10px;">Meal Kit (1 day)</td><td style="padding:5px 10px;">Food</td><td style="padding:5px 10px; text-align:right;">₹50</td><td style="padding:5px 10px; text-align:right;">14</td><td style="padding:5px 10px; text-align:right;">6</td><td style="padding:5px 10px; text-align:right;">₹2,80,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-002</td><td style="padding:5px 10px;">School Bag & Stationery</td><td style="padding:5px 10px;">Education</td><td style="padding:5px 10px; text-align:right;">₹350</td><td style="padding:5px 10px; text-align:right;">8</td><td style="padding:5px 10px; text-align:right;">4</td><td style="padding:5px 10px; text-align:right;">₹4,20,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-003</td><td style="padding:5px 10px;">Warm Blanket</td><td style="padding:5px 10px;">Relief</td><td style="padding:5px 10px; text-align:right;">₹280</td><td style="padding:5px 10px; text-align:right;">6</td><td style="padding:5px 10px; text-align:right;">3</td><td style="padding:5px 10px; text-align:right;">₹1,68,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-004</td><td style="padding:5px 10px;">Medical Consultation</td><td style="padding:5px 10px;">Medical</td><td style="padding:5px 10px; text-align:right;">₹500</td><td style="padding:5px 10px; text-align:right;">22</td><td style="padding:5px 10px; text-align:right;">2</td><td style="padding:5px 10px; text-align:right;">₹5,50,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-005</td><td style="padding:5px 10px;">Animal Feed (1 month)</td><td style="padding:5px 10px;">Animal</td><td style="padding:5px 10px; text-align:right;">₹1,200</td><td style="padding:5px 10px; text-align:right;">5</td><td style="padding:5px 10px; text-align:right;">2</td><td style="padding:5px 10px; text-align:right;">₹1,44,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-006</td><td style="padding:5px 10px;">Temple Lamp Oil (1 week)</td><td style="padding:5px 10px;">Temple</td><td style="padding:5px 10px; text-align:right;">₹150</td><td style="padding:5px 10px; text-align:right;">4</td><td style="padding:5px 10px; text-align:right;">3</td><td style="padding:5px 10px; text-align:right;">₹90,000</td></tr>
+            <tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-007</td><td style="padding:5px 10px;">Community Toilet Kit</td><td style="padding:5px 10px;">Community</td><td style="padding:5px 10px; text-align:right;">₹4,500</td><td style="padding:5px 10px; text-align:right;">3</td><td style="padding:5px 10px; text-align:right;">1</td><td style="padding:5px 10px; text-align:right;">₹1,35,000</td></tr>
+            <tr><td style="padding:5px 10px; font-family:'JetBrains Mono',monospace; font-size:10px;">PRD-008</td><td style="padding:5px 10px;">Emergency Food Packet</td><td style="padding:5px 10px;">Disaster</td><td style="padding:5px 10px; text-align:right;">₹180</td><td style="padding:5px 10px; text-align:right;">9</td><td style="padding:5px 10px; text-align:right;">4</td><td style="padding:5px 10px; text-align:right;">₹3,24,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">11.2 COMBOS — 4 Combo Kits</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.8; margin:8px 0;">
+        <strong>CMB-001</strong> School Starter Kit (Bag + Meal) — ₹380 · 5 cases<br>
+        <strong>CMB-002</strong> Winter Survival Kit (Blanket + Meal) — ₹420 · 4 cases<br>
+        <strong>CMB-003</strong> Medical + Meals Bundle (Consultation + Meal) — ₹530 · 8 cases<br>
+        <strong>CMB-004</strong> Festival Seva Kit (Lamp Oil + Meal + Feed) — ₹1,350 · 3 cases
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">11.3 Product Categories</h3>
+      <p><code style="font-family:'JetBrains Mono',monospace; font-size:12px;">PROD_CATS</code>: all | Food | Education | Relief | Medical | Animal | Temple | Community | Disaster</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">11.4 Product Detail (6 tabs)</h3>
+      <p>Opened by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">openProductDetail(p)</code>. Tabs: Overview | Linked Cases | Linked Campaigns | Pricing History | Stock & Inventory | Insights</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">11.5 Bulk Product Actions</h3>
+      <p><code style="font-family:'JetBrains Mono',monospace; font-size:11px;">toggleProdSel(id)</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">selectAllProds()</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">clearProdSel()</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">prodBulkAddToCase()</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">prodBulkRemove()</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">prodBulkDelete()</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">prodBulkChangePrice()</code></p>
+
+
+      <!-- ═══ §12 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§12 — Product ↔ Case/Campaign Linking</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">12.1 Use in Case/Campaign Modal</h3>
+      <p>3-step flow opened by <code style="font-family:'JetBrains Mono',monospace; font-size:12px;">openUseInCase(product)</code>:</p>
+      <ol style="margin:8px 0; padding-left:24px; font-size:13px; line-height:1.7;">
+        <li><strong>Step 0</strong> — Choose type: Case or Campaign (tabs). Then pick from search-filtered list of cases/campaigns with status, raised/goal.</li>
+        <li><strong>Step 1</strong> — Select specific case/campaign from searchable list</li>
+        <li><strong>Step 2</strong> — Set quantity and confirm link</li>
+      </ol>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">12.2 Category-Aware Recommendations</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px; font-size:13px; line-height:1.8; margin:8px 0;">
+        <strong>Medical</strong> → Medical Consultation, Meal Kit, Emergency Food Packet<br>
+        <strong>Education</strong> → School Bag & Stationery, Meal Kit<br>
+        <strong>Animal Welfare</strong> → Animal Feed, Meal Kit<br>
+        <strong>Disaster Relief</strong> → Emergency Food Packet, Warm Blanket, Meal Kit<br>
+        Products outside the recommendation are still selectable but shown lower.
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">12.3 Goal Calculation from Products</h3>
+      <div style="background:#0D1B2E; color:#e2e8f0; padding:14px 18px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7; margin:8px 0;">
+        <div>goalVal = prods.reduce((sum, p) => sum + (p.price * p.goalQty), 0)</div>
+        <div style="color:#94a3b8;">// Each product has price (₹/unit) × goalQty → total case goal</div>
+      </div>
+
+
+      <!-- ═══ §13 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§13 — Success Stories & ECC Lifecycle</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.1 Success Story Engine (ECC Tab)</h3>
+      <p>In the Public Growth Command Center (ECC), the <strong>"Success Story Engine"</strong> tab manages converting completed cases into public success stories. Content fields: Case Title, Beneficiary, Before/After, Impact Numbers, Donor Thank-You, Photos/Videos.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.2 Case Lifecycle (ECC Tab)</h3>
+      <p>Full lifecycle pipeline managed in ECC: Draft → Review → Approved → Fundraising → Completed → Success Story → Archived → Failed / Closed. Starter plan limits max 5 active public cases. Table shows: Case, Category, Goal, Raised, Docs, Status, Public visibility, Action buttons.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.3 Case Public Page Builder (ECC Tab)</h3>
+      <p>Defines the data contract all 5 templates share: required media (Hero Image, Video URL, Browser Images, Gallery, Documents), public content fields (Title, Beneficiary, Age, Location, Tagline, Story, Expenses, Updates, Trust text). Template Library button allows selecting templates.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.4 Case Updates & Documents (ECC Tab)</h3>
+      <p>Central view of updates across all cases. Actions: Add Update, Upload Document, Notify Donors. Each update has: title, type (Medical/Fundraising/Administrative/Verification/Media), date, visibility (Public/Donor Only/Internal), description.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.5 Donor Retention Dashboard (ECC Tab)</h3>
+      <p>Tracks donor engagement with cases: Active donors, Recurring donors, Avg donation per case, Repeat percentage. Per-donor row: initials, name, status badges, lifetime value, last donation date, frequency, preferred channel, compliance status, next action recommendation.</p>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">13.6 Case Update Modal</h3>
+      <p>Block-based editor for posting case updates. State: <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">caseUpdateOpen</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">caseUpdateBlocks[]</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:11px;">caseUpdateTitle</code>. Each block is a content piece (text, image, milestone) with ordering support. Updates are visible to donors if visibility is Public or Donor Only.</p>
+
+
+      <!-- ═══ §14 ═══ -->
+      <h2 style="font-size:22px; font-weight:800; color:#0D1B2E; border-bottom:2px solid #DC2626; padding-bottom:8px; margin:40px 0 16px;">§14 — All State Variables & Methods</h2>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">14.1 Case State Variables</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; font-size:12px; line-height:1.8; margin:8px 0; font-family:'JetBrains Mono',monospace;">
+        caseListTab, caseStaleHighlight, caseActive{}, caseVisible{}, caseOrder[], caseWizOpen, caseWizStep, caseCat, caseTemplate, caseQuestions[], casePreviewIdx, caseProducts[], caseSec, caseTrendOpen, caseUpdateOpen, caseUpdateBlocks[], caseUpdateTitle, caseEditOpen, caseFormTemplate, caseStoryBlocks[], publicCardOpen, publicCardData{}, publicCardVariant, publicCardEditing, appealLetterOpen, appealData{}, appealEditing, appealSendStep, appealDonorSel{}
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">14.2 Product State Variables</h3>
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px; font-size:12px; line-height:1.8; margin:8px 0; font-family:'JetBrains Mono',monospace;">
+        productDetail, productTab, productsListTab, createProductOpen, editProductOpen, editProductBlocks, editKitOpen, prodPickerOpen, prodPickerKind, prodPickerReturnKind, useInCaseSuspended, useInCasePickerOpen, useInCaseSuspendedProduct, prodDonationEnabled, prodDonationSelected{}, useInCaseOpen, useInCaseStep, useInCaseSelected, useInCaseSearch, useInCaseProducts[], editKitSelected{}, comboBuilderOpen, comboSelected{}, comboName, comboPrice, caseEditProducts[], caseProducts[], campProducts[], prodSel{}, prodBulkAction, prodBulkPrice
+      </div>
+
+      <h3 style="font-size:16px; font-weight:700; color:#0D1B2E; margin:24px 0 8px;">14.3 All Case/Product Methods</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px 20px; margin:8px 0; font-size:12px; font-family:'JetBrains Mono',monospace; line-height:1.7;">
+        <div>openCaseWiz()</div><div>renderPublicCardHero(d, h)</div>
+        <div>closeCaseWiz()</div><div>renderPublicCardGrid(d, h)</div>
+        <div>caseWizBack()</div><div>renderPublicCardShare(d, h)</div>
+        <div>selectCaseCat(t)</div><div>renderPublicCardPreview()</div>
+        <div>selectCaseTemplate(t)</div><div>publicCardReadiness(d)</div>
+        <div>openCasePreview(i)</div><div>closePublicCard()</div>
+        <div>closeCasePreview()</div><div>renderAppealLetter()</div>
+        <div>finishCaseWiz()</div><div>renderCasePreviewModal()</div>
+        <div>saveCaseDraft()</div><div>autoCaseHeadline(cat)</div>
+        <div>addCaseQuestion(kind)</div><div>autoCaseStory(cat)</div>
+        <div>setCaseQuestion(i, key, val)</div><div>autoCaseBadge(cat)</div>
+        <div>removeCaseQuestion(i)</div><div>caseCardGradient(type)</div>
+        <div>openCaseDetail(c)</div><div>caseCardDesc(title, type, beneficiary)</div>
+        <div>openCaseEdit(c)</div><div>caseTheme(cat)</div>
+        <div>closeCaseEdit()</div><div>caseTemplatePreview(t, mini, cat)</div>
+        <div>toggleCaseActive(id)</div><div>setCaseSec(k)</div>
+        <div>toggleCaseVisible(id)</div><div>shareSuccessToDonors()</div>
+        <div>moveCase(id, dir)</div><div>caseStatusTone(s)</div>
+        <div>activeCaseCount()</div><div>caseTypeTint(t)</div>
+        <div>isCaseActive(id)</div><div>caseMediaFields(layout)</div>
+        <div>openProductDetail(p)</div><div>openUseInCase(product)</div>
+        <div>closeProductDetail()</div><div>closeUseInCase()</div>
+        <div>setProductTab(k)</div><div>selectCaseForProduct(c)</div>
+        <div>setProductsListTab(k)</div><div>openComboBuilder()</div>
+        <div>renderProductsPage()</div><div>openEditProduct(p)</div>
+      </div>
+
+
+      <!-- ═══ FOOTER ═══ -->
+      <div style="margin-top:64px; padding-top:20px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between;">
+        <div style="font-size:12px; color:#94a3b8;">NGO OS — Cases System Documentation v1.0</div>
+        <div style="font-size:12px; color:#94a3b8;">Confidential — For Development Team Only</div>
+      </div>
+
+    </td></tr></tbody>
+    <tfoot><tr><td class="ftr-space" style="display:none;"></td></tr></tfoot>
+  </table>
+</main>
+</x-dc>
+</body>
+</html>

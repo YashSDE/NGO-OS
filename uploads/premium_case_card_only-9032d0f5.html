@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premium Case Card Only</title>
+<style>
+:root{
+  --pink:#ea176e;
+  --pink2:#ff4b96;
+  --gold:#f8b817;
+  --gold2:#ffd86c;
+  --cream:#fff7ef;
+  --ink:#131827;
+  --muted:#667085;
+  --line:#f1d7e4;
+  --green:#10a66f;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:28px;
+  background:
+    radial-gradient(circle at 12% 16%, rgba(234,23,110,.12), transparent 30%),
+    radial-gradient(circle at 88% 12%, rgba(248,184,23,.18), transparent 26%),
+    linear-gradient(135deg,#fff8fb,#fffdf8 55%,#fff1f7);
+  color:var(--ink);
+}
+.case-card{
+  width:min(1120px,100%);
+  min-height:570px;
+  display:grid;
+  grid-template-columns:1.03fr .97fr;
+  overflow:hidden;
+  border-radius:44px;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.72)),
+    var(--cream);
+  border:1px solid rgba(234,23,110,.14);
+  box-shadow:0 34px 90px rgba(174,24,92,.20);
+  position:relative;
+}
+.case-card:before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  background:rgba(248,184,23,.20);
+  left:34%;
+  bottom:-130px;
+}
+.case-content{
+  padding:38px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  position:relative;
+  z-index:2;
+}
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.badge{
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:950;
+  letter-spacing:.02em;
+  background:#fff0f6;
+  color:#b70f55;
+  border:1px solid rgba(234,23,110,.16);
+}
+.badge.gold{background:#fff6d8;color:#805600;border-color:rgba(248,184,23,.28)}
+.badge.green{background:#e9fbf4;color:#087c55;border-color:rgba(16,166,111,.18)}
+.case-title{
+  margin:16px 0 10px;
+  font-size:clamp(36px,5vw,64px);
+  line-height:1.02;
+  letter-spacing:-.075em;
+}
+.case-title span{
+  color:var(--pink);
+  display:block;
+}
+.condition{
+  margin:0 0 16px;
+  color:#d48b00;
+  font-size:clamp(25px,3.2vw,42px);
+  line-height:1.08;
+  text-transform:uppercase;
+  font-weight:950;
+  letter-spacing:.035em;
+}
+.case-story{
+  margin:0;
+  max-width:560px;
+  color:#4d596d;
+  line-height:1.62;
+  font-size:16px;
+}
+.progress-box{
+  background:white;
+  border:1px solid rgba(234,23,110,.13);
+  border-radius:26px;
+  padding:18px;
+  box-shadow:0 18px 40px rgba(234,23,110,.10);
+}
+.progress-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:14px;
+}
+.amount small{
+  display:block;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:11px;
+  font-weight:900;
+}
+.amount strong{
+  display:block;
+  font-size:34px;
+  letter-spacing:-.055em;
+}
+.percent{
+  width:74px;
+  height:74px;
+  border-radius:50%;
+  background:conic-gradient(var(--pink) 0 44%, #f2e3ea 44% 100%);
+  display:grid;
+  place-items:center;
+  position:relative;
+  color:#b70f55;
+  font-weight:950;
+}
+.percent:before{
+  content:"";
+  position:absolute;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:white;
+}
+.percent span{position:relative}
+.bar{
+  height:14px;
+  border-radius:999px;
+  background:#f5e7ed;
+  overflow:hidden;
+}
+.bar span{
+  display:block;
+  width:44%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--pink),#ff75b2);
+}
+.support-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.support{
+  background:#fff0f6;
+  border:1px solid rgba(234,23,110,.16);
+  border-radius:16px;
+  padding:12px;
+  text-align:center;
+  color:#b70f55;
+  font-weight:950;
+}
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.btn{
+  border:0;
+  border-radius:18px;
+  padding:16px 18px;
+  font-weight:950;
+  font-size:15px;
+  color:white;
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  box-shadow:0 16px 28px rgba(234,23,110,.24);
+  cursor:pointer;
+}
+.btn.share{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#392900;
+  box-shadow:0 16px 28px rgba(248,184,23,.24);
+}
+.trust{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+.trust span{
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(19,24,39,.08);
+  color:#475467;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:12px;
+  font-weight:850;
+}
+.case-image-wrap{
+  padding:24px 24px 24px 0;
+  position:relative;
+  z-index:2;
+}
+.case-image{
+  width:100%;
+  height:100%;
+  min-height:522px;
+  border-radius:38px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 24px 58px rgba(19,24,39,.18);
+  background:#f7f7f7;
+}
+.case-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+.case-image:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(19,24,39,.58));
+}
+.pending{
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:22px;
+  border-radius:24px;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(12px);
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  z-index:3;
+}
+.pending small{
+  display:block;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:10px;
+  font-weight:900;
+}
+.pending strong{
+  font-size:20px;
+  letter-spacing:-.04em;
+}
+.urgent-dot{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 10px rgba(248,184,23,.22);
+  flex:0 0 auto;
+}
+@media(max-width:860px){
+  body{padding:16px;display:block}
+  .case-card{grid-template-columns:1fr;border-radius:32px}
+  .case-content{padding:24px}
+  .case-image-wrap{padding:0 24px 24px}
+  .case-image{min-height:360px;border-radius:28px}
+}
+@media(max-width:520px){
+  .case-title{font-size:38px}
+  .condition{font-size:25px}
+  .support-row,.actions{grid-template-columns:1fr}
+  .amount strong{font-size:29px}
+}
+</style>
+</head>
+<body>
+
+<article class="case-card">
+  <section class="case-content">
+    <div>
+      <div class="badges">
+        <span class="badge">Medical Emergency</span>
+        <span class="badge gold">Extreme Prematurity</span>
+        <span class="badge green">Verified Case</span>
+      </div>
+
+      <h1 class="case-title">Baby of Mrs. Kajal <span>Sunil Powar</span></h1>
+      <h2 class="condition">Urgent NICU support needed</h2>
+      <p class="case-story">
+        The newborn requires immediate medical care and continued hospital support.
+        Your contribution helps cover treatment, medicines, monitoring and care essentials.
+      </p>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-top">
+        <div class="amount">
+          <small>Total estimate support</small>
+          <strong>₹3,00,000</strong>
+        </div>
+        <div class="percent"><span>44%</span></div>
+      </div>
+      <div class="bar"><span></span></div>
+      <div class="support-row">
+        <div class="support">₹501</div>
+        <div class="support">₹1,100</div>
+        <div class="support">₹5,100</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="actions">
+        <button class="btn">Donate Now</button>
+        <button class="btn share">Share Case</button>
+      </div>
+      <div class="trust">
+        <span>✓ Donation goes to NGO account</span>
+        <span>✓ Receipt by NGO</span>
+        <span>✓ Case updates shared</span>
+        <span>✓ Proof available</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-image-wrap">
+    <div class="case-image">
+      <img src="case-image.png" alt="Medical case image">
+      <div class="pending">
+        <div>
+          <small>Pending support</small>
+          <strong>₹1,68,000 needed</strong>
+        </div>
+        <div class="urgent-dot"></div>
+      </div>
+    </div>
+  </section>
+</article>
+
+</body>
+</html>
